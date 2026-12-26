@@ -2,7 +2,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const target = path.join(__dirname, 'app');
 fs.mkdirSync(target, { recursive: true });
-const source = fs.readFileSync(path.join(__dirname, '..', 'downloads', 'Remedy-CRM-HTML', 'index.html'), 'utf8');
+let source = fs.readFileSync(path.join(__dirname, '..', 'downloads', 'Remedy-CRM-HTML', 'index.html'), 'utf8');
+source=source.replace('</head>','<style>'+fs.readFileSync(path.join(__dirname,'shell.css'),'utf8')+'</style></head>');
+source=source.replace('</body>','<script>'+fs.readFileSync(path.join(__dirname,'shell.js'),'utf8')+'</script></body>');
 for (const feature of ['profilePrintDetails', 'bkPrintCurrent', 'profileAstrologer', 'software']) {
   if (!source.includes(feature)) throw new Error('Combined software is missing a required feature: ' + feature);
 }

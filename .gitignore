@@ -27,3 +27,7 @@ playwright-report/
 # KP Master generated desktop packaging
 desktop/app/
 desktop/release/
+
+# Local task dependencies and verification output
+.task-cache/
+.artifacts/

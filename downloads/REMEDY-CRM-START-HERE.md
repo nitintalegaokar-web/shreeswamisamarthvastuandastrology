@@ -1,42 +1,28 @@
-# Remedy CRM 1.6.0
+# Remedy CRM 1.7.0
 
-This software is **Remedy CRM**. It has its own icon, installer name and application identity so it can be installed separately from Advance KP Master.
+Back up your existing records, then run **Remedy-CRM-Setup-1.7.0.exe** on 64-bit Windows. It updates the existing Remedy CRM application identity and retains `%APPDATA%\RemedyCRM`. Advance KP Master remains separate. For the HTML version, extract **Remedy-CRM-HTML.zip** and open `index.html` in Chrome/Edge; its storage is separate from the installed app.
 
-## Install and transfer records
+## Matrugaya trips and tickets
 
-- **Windows:** run `Remedy-CRM-Setup-1.6.0.exe` on 64-bit Windows 10/11. Setup uses its dedicated folder and creates a **Remedy CRM** desktop/Start menu shortcut and uninstall entry. Open that new shortcut.
-- **Android:** install `Remedy-CRM-Android-1.6.0.apk` on Android 8+ with an updated System WebView/Chrome. This is a **separate app** (`com.swamisamarth.remedycrm.mobile`), not an update over the old KP Master APK. It uses a Remedy CRM signing identity and icon. Android may ask permission to install from the browser/file manager.
-- **HTML:** extract `Remedy-CRM-HTML.zip` and open `index.html` in Chrome/Edge.
+1. Open **Settings → Matrugaya trip schedule**. Enter trip name, departure, Journey/Vidhi details, whole-booking package and **Total bus seats**. Save the trip; optionally make it the default.
+2. Create/open a booking, choose its trip, enter customer details and persons, and select one numbered seat per traveller. Grey seats are already booked for this trip/departure. Save the booking. Earlier bookings may keep seats unassigned until allocation.
+3. Choose **Print A5 journey ticket**. Select **A5 landscape**, 100% scale and headers/footers off. The ticket includes seats, total, received and balance payable. A sample PDF is included alongside the downloads.
+4. Full receipts, remedies, Ayurvedic remedies and invoices use **A4 portrait**. Accounts/CRM reports use **A4 landscape**. The earlier general A5 settings are removed.
 
-Before transferring, export your remedies, bookings, CRM, Accounts, Documents and Settings JSON backups from the earlier remedy/CRM software. Restore each in the matching Remedy CRM section. Earlier remedy/CRM backup formats and record IDs remain accepted, including backups with older KP-Master filenames. Restore matching Documents and Accounts backups together so invoice payments remain linked. Imports replace the corresponding current collection; keep originals and verify the results before removing anything.
+Use **Saved bookings → Search customer name** to find a booking by name, mobile or booking ID. Open **Payments** to record a dated receipt; it is entered once in Accounts and updates the booking balance. Earlier advance remains an opening amount without invented dates. Void an incorrect receipt, then record its replacement.
 
-Windows data is in `%APPDATA%\RemedyCRM`; the new app does not automatically read or copy `%APPDATA%\SwamiSamarthRemedies`. Windows, HTML and Android each have independent offline storage and do not automatically sync. Uninstalling/clearing Android storage removes its data. Keep backups outside the app.
+## Payment QR and pending reminders
 
-## Simple CRM
+In **Settings → Payment & QR settings**, enter the UPI ID and account holder name, or upload a PNG/JPG payment QR. Save settings. Enable **Print payment QR** to include it on booking receipts, tickets and invoices. Generated UPI QR includes the pending amount; uploaded QR stays fixed and the customer enters the displayed amount.
 
-1. Choose Customers / Customer CRM and Add customer.
-2. Enter name, mobile, service and next follow-up if needed.
-3. Save customer. Use WhatsApp follow-up to prepare a message in the installed WhatsApp app.
+Open **Accounts → Pending collections · QR / WhatsApp**, or use a booking/invoice reminder button. Review the amount and message, **Download QR payment card**, then **Open WhatsApp reminder**. Attach the downloaded PNG in WhatsApp and send yourself. App links cannot automatically attach an image. Reminders never record or confirm a payment; confirm actual receipt before entering it in the software.
 
-More contact details, appointments, visits, birth details, private notes and archive/restore remain available in labelled expandable sections. Private notes and birth data are excluded from customer report printing. WhatsApp always requires you to review and send; no automatic messages are sent.
+## Ayurvedic Remedies
 
-## Report printing and diagrams
+This is a separate library. Choose **Add Ayurvedic remedy**, enter your name/subject/details/tags and save. Search, edit, print A4, share through the installed WhatsApp app, and export/import its own JSON backup. It starts empty; the 209 original astrology remedies remain in Remedy Library.
 
-- **Customer report:** choose search/stage/follow-up filters, then **Preview / Print customer report**. The report uses that filtered list. The CRM diagram section shows stages and follow-up status; the printed customer report includes the follow-up diagram when selected.
-- **Accounts:** select Daily, Monthly or Yearly and the date/month/year. The bars compare the selected period's actual collections and expenses. Click **Preview / Print report**.
-- In the preview, choose **A5 or A4 landscape**, keep or clear **Include bar diagram**, then **Print / Save PDF**. Long lists continue onto more pages. Select the matching paper size, 100% scale and headers/footers off in the printer dialog. Android opens the system print/PDF service.
-- Use Export Excel for editable numeric tables. Quote/invoice previews continue to offer A5/A4 portrait.
+## Backups and verification
 
-Net movement is collections minus expenses for the selected period, not a bank balance. Booking package/advance fields do not automatically create collections. Invoice payment receipts are entered once in the shared Accounts ledger; voiding a receipt updates the invoice balance.
+Export each section regularly. Keep matching **Bookings + Accounts** backups for booking payments, and **Documents + Accounts** for invoice payments. Ayurvedic remedies, trip schedules and payment settings each have separate backup/import controls. Existing backup formats and record IDs remain compatible. Windows, browser and Android storage do not automatically sync.
 
-## Checks and limits
-
-Verified: separate Windows package/appId/GUID/shortcut/profile, Android package/label/signature, embedded assets, installer and ZIP integrity, browser CRM/backup/accounts/invoice flows, exact chart values, private-data exclusions, report immutability, and PDF A5/A4 landscape dimensions. Sample one-customer and short accounts reports fit one A5 sheet. Long report pagination is also checked.
-
-Built and tested on Linux/Chromium. Native Windows installation, real coexistence with Advance KP Master, the new Android package's installation/native file/print/WhatsApp dialogs, and physical printers still require target-device testing. The Windows installer is unsigned; the Android APK is signed. Adjacent SHA-256 files verify the downloads.
-
-## A5 remedy and Matrugaya heading spacing
-
-The A5 letterhead is compact and the default top margin is **5 mm**. In **Settings → A5 remedy & booking layout**, adjust Top space from **4–25 mm**, then Save settings. Choose A5 portrait and 100% scale with browser headers/footers off. Increase the value if you want space for preprinted letterhead. All enabled consultancy, astrologer, address and mobile details remain printed.
-
-In a PDF comparison using the same full letterhead, the Matrugaya document title moved from about 37.6 mm down the page to 26.7 mm; the removed gap was about 11 mm. A sample receipt and remedy each fit one A5 page; a long remedy continued across four pages and retained its final line. The 12 mm setting moved content down by about 7 mm compared with 5 mm. Hidden letterhead details reserve no empty heading block. Printer drivers can apply their own minimum margins, so verify on your target printer.
+Browser workflows, paper dimensions, generated/printed QR decoding, archive integrity and packaged-source comparisons were checked. The Windows installer is cross-built and unsigned; native installation/uninstall and physical printing need target-computer verification. This release includes Windows and HTML. The existing 1.6.0 APK remains a separate older release; no new APK is supplied without its original signing key.

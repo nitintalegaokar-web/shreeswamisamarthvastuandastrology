@@ -1,6 +1,6 @@
 {
   "name": "remedy-crm",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "description": "Remedy CRM offline remedies, customer management, bookings, accounts and invoices",
   "author": "Shree Swami Samarth Vastu and Astrology Consultancy",
@@ -23,7 +23,9 @@
       "main.cjs",
       "whatsapp.cjs",
       "app/**/*",
-      "icon.ico"
+      "icon.ico",
+      "fit-window.cjs",
+      "preload.cjs"
     ],
     "asar": true,
     "win": {

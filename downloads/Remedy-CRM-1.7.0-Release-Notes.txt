@@ -1,0 +1,52 @@
+REMEDY CRM 1.7.0 — UPDATE FROM 1.6.0
+
+Files:
+- Remedy-CRM-Setup-1.7.0.exe: Windows x64 installer
+- Remedy-CRM-HTML.zip: standalone HTML software (extract, then open index.html)
+- Remedy-CRM-A5-Ticket-Preview.pdf: sample ticket design, not a real booking
+
+NEW
+- Window-fit desktop workspace, docked navigation, toolbar and shortcuts.
+- Separate Ayurvedic Remedies section, with Add/Edit/Search, A4 printing,
+  WhatsApp app sharing and its own JSON backup/import. Initially empty.
+- Customer-name/mobile/ID search in saved Matrugaya bookings.
+- Settings: Matrugaya trip schedules, Journey & Vidhi, whole-booking package,
+  total bus seats, and default trip. Bookings preserve their trip snapshots.
+- Numbered bus seats in bookings and on tickets. Duplicate seats on the same
+  trip/departure are blocked. Earlier bookings can stay unassigned.
+- Booking payment history, single linked Accounts receipts, void corrections,
+  and interrupted-payment rollback. Opening advances keep unknown dates.
+- A5 landscape bus-style ticket: customer, seats, journey, total, paid, balance.
+- Other documents A4; removed old A5 page settings. Full booking receipts,
+  remedies, Ayurvedic remedies and invoices are A4 portrait; reports landscape.
+- Removed optional manual Accounts customer/booking/invoice reference selectors.
+- Payment & QR settings: UPI ID/account holder name or uploaded PNG/JPG QR,
+  plus a receipt/ticket/invoice QR print switch. Generated QR includes amount;
+  uploaded QR remains fixed and the customer enters the displayed amount.
+- Pending collections list in Accounts, plus booking/invoice/customer reminder
+  actions. Download the QR payment-card PNG, open the prepared WhatsApp message,
+  then attach the PNG and send yourself. WhatsApp app links cannot attach an
+  image automatically. Sending a reminder never confirms or records a payment.
+
+UPDATING / DATA
+Back up all sections before installing. The Remedy CRM product identity,
+installer GUID, data folder (%APPDATA%\RemedyCRM) and existing data keys remain
+unchanged from 1.6.0. Existing records and backup formats remain compatible.
+Advance KP Master files, calculations and licensing were not modified.
+
+Keep matching Bookings + Accounts backups for booking payment history.
+Keep matching Documents + Accounts backups for invoice payments.
+Ayurvedic remedies, trip schedules and payment settings each have separate
+backup/import controls. Browser and installed Windows app storage are separate.
+
+VERIFICATION
+Browser workflows passed for search/actions, CRM, invoices, exact-money reports,
+backups and invalid imports, payment posting/void/rollback/recovery, seat count
+and duplicate-seat/capacity guards, Ayurvedic CRUD, UPI/QR settings/reminders,
+PNG download, paper sizes and responsive layouts. Generated and printed QR
+were independently decoded and matched the exact UPI recipient and amount.
+Packaged ASAR source was compared with final staged files.
+
+Linux cross-build: native Windows setup/uninstall and physical printers could
+not be exercised. Installer is unsigned. The original Android signing key is
+unavailable, so this release does not include a replacement Android APK.

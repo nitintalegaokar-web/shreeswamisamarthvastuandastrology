@@ -7,7 +7,7 @@ async function bkExportExcel(){
   button.disabled=true;button.textContent='Preparing Excel…';
   const book=new ExcelJS.Workbook();
   book.creator='Remedy CRM';book.created=new Date();book.modified=new Date();book.calcProperties.fullCalcOnLoad=true;
-  const sheet=book.addWorksheet('Booking Report',{views:[{state:'frozen',ySplit:5}],pageSetup:{paperSize:11,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,margins:{left:0.25,right:0.25,top:0.32,bottom:0.32,header:0.12,footer:0.12}},headerFooter:{oddFooter:'&L&8Remedy CRM&C&8Page &P of &N'}});
+  const sheet=book.addWorksheet('Booking Report',{views:[{state:'frozen',ySplit:5}],pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,horizontalCentered:true,margins:{left:0.25,right:0.25,top:0.32,bottom:0.32,header:0.12,footer:0.12}},headerFooter:{oddFooter:'&L&8Remedy CRM&C&8Page &P of &N'}});
   sheet.columns=[{width:26},{width:22},{width:17},{width:14},{width:7},{width:13},{width:13},{width:13}];
   sheet.mergeCells('A1:H1');sheet.getCell('A1').value=profile.printConsultancy?profile.consultancy:'Matrugaya Booking Report';sheet.getCell('A1').font={name:'Calibri',size:15,bold:true,color:{argb:'FF182937'}};sheet.getCell('A1').alignment={horizontal:'center',vertical:'middle',wrapText:true};sheet.getRow(1).height=30;
   const details=[profile.printAstrologer?profile.astrologer:'',profile.printAddress?profile.address:'',profile.printMobile?'Mobile: '+profile.mobile:''].filter(Boolean).join(' · ');
@@ -29,8 +29,8 @@ async function bkExportExcel(){
   });
   const last=rows.length+5,end=last+1,summary=sheet.getRow(end);summary.values=['TOTALS','','','', {formula:`SUM(E6:E${last})`,result:persons},{formula:`SUM(F6:F${last})`,result:Math.round(total*100)/100},{formula:`SUM(G6:G${last})`,result:Math.round(advance*100)/100},{formula:`SUM(H6:H${last})`,result:Math.round((total-advance)*100)/100}];sheet.mergeCells(`A${end}:D${end}`);summary.height=28;
   summary.eachCell({includeEmpty:true},(c,col)=>{c.font={name:'Calibri',size:11,bold:true,color:{argb:'FF182937'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF1E5CF'}};c.alignment={horizontal:col>=5?'right':'left',vertical:'middle'};c.border={top:{style:'thin',color:{argb:'FFB38B48'}}};if(col>=6)c.numFmt=moneyFormat});
-  sheet.autoFilter={from:'A5',to:`H${last}`};sheet.pageSetup.printTitlesRow='1:5';sheet.pageSetup.printArea=`A1:H${end}`;
-  const bytes=await book.xlsx.writeBuffer();const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Matrugaya-Bookings-'+new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date())+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);bkToast('Excel report downloaded. Open it in Excel and choose Print; A5 landscape is already set.');
+  sheet.autoFilter={from:'A4',to:`H${last}`};sheet.pageSetup.printTitlesRow='1:5';sheet.pageSetup.printArea=`A1:H${end}`;
+  const bytes=await book.xlsx.writeBuffer();const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Matrugaya-Bookings-'+new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date())+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);bkToast('Excel report downloaded. Open it in Excel and choose Print; A4 landscape is already set.');
  }catch(error){bkToast('Could not export Excel. Check the saved booking data and try again.');console.error('Excel report failed:',error)}
  finally{button.textContent='Export Excel / एक्सेल';button.disabled=bkLoad().length===0}
 }

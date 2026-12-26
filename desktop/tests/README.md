@@ -1,18 +1,28 @@
-# Browser workflow checks
+# Remedy CRM verification
 
-Use the repository's Playwright dev dependency and system Chromium (`/usr/bin/chromium`). Build/stage the HTML first, start an HTTP server at the repository root on port 8084, and create `/tmp/remedy-design` for test output. Override the page URL with `KP_TEST_URL` if needed. Tests use new browser contexts and synthetic contacts, with no actual WhatsApp sending.
+Use the root Playwright dependency and `/usr/bin/chromium`. Build/package/stage first. Serve the repository on an available local port, then set `KP_TEST_URL` to `/desktop/app/Remedy.html` at that port. Generated verification output belongs in `.artifacts/` (ignored by Git).
 
-Run in order:
+Run:
 
 ```sh
 node desktop/tests/check-whatsapp-app.cjs
 node desktop/tests/check-whatsapp-routing.cjs
+node desktop/tests/check-product-isolation.cjs
+node desktop/tests/check-desktop-commands.cjs
 node desktop/tests/check-whatsapp-renderer.cjs
 node desktop/tests/check-crm-finance.cjs
 node desktop/tests/check-billing-whatsapp.cjs
 node desktop/tests/check-billing-preview.cjs
 node desktop/tests/check-data-safety.cjs
 node desktop/tests/check-document-restore.cjs
+node desktop/tests/check-simple-reports.cjs
+node desktop/tests/check-a4-printing.cjs
+node desktop/tests/check-update-170.cjs
+node desktop/tests/check-recovery-170.cjs
+node desktop/tests/check-ayurveda-seats.cjs
+node desktop/tests/check-payment-qr.cjs
 ```
 
-The restore check uses the document backup produced by the billing check. Reports, backups and screenshots are written to `/tmp/remedy-design`. The date fixtures are in 2026; quote numbering assertions expect the current India calendar year to be 2026. These tests do not exercise native Windows setup or physical printing.
+The document restore check consumes the backup created by the billing workflow. The A5-heading test is retained as a compatibility entry point for the A4 printing test. Quote-number fixtures use calendar year 2026. Tests create synthetic records in fresh browser contexts and mock WhatsApp opening; they do not send customer messages. Browser tests do not verify native Windows install/uninstall or a physical printer.
+
+Verify PDFs with pdfinfo: only journey tickets should be A5 landscape (about 595 × 420 pt); remedies, booking receipts and Ayurvedic remedies A4 portrait (about 595 × 842 pt); Accounts/CRM reports A4 landscape (about 842 × 595 pt). Use pdftotext to check seat numbers, totals, balance and final content on long documents.

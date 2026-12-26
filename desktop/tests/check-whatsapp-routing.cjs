@@ -15,13 +15,14 @@ const path = require('node:path');
       }; }
       once() {} loadFile() {}
     },
+    screen:{getCursorScreenPoint:()=>({x:0,y:0}),getDisplayNearestPoint:()=>({workAreaSize:{width:1366,height:768}})},
     Menu: { setApplicationMenu() {}, buildFromTemplate: x => x },
     session: { defaultSession: { setPermissionRequestHandler() {} } },
     dialog: { showMessageBox: (_window, message) => messages.push(message) },
     shell: { openExternal: async url => { if (fail) throw Error('No handler'); opened.push(url); } }
   };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../main.cjs'), 'utf8'), {
-    require: name => name === 'electron' ? electron : name === './whatsapp.cjs' ? require('../whatsapp.cjs') : require(name),
+    require: name => name === 'electron' ? electron : name === './whatsapp.cjs' ? require('../whatsapp.cjs') : name === './fit-window.cjs' ? require('../fit-window.cjs') : require(name),
     __dirname: path.join(__dirname, '..'), URL, process
   });
   await ready();

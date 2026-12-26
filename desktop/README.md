@@ -1,44 +1,46 @@
-# Remedy CRM — Windows 1.6.0
+# Remedy CRM — Windows 1.7.0
 
-Remedy CRM is a separate product from Advance KP Master. The installer uses:
-
-| Identity | Value |
-| --- | --- |
-| Product / shortcut / uninstall entry | Remedy CRM |
-| Electron package | remedy-crm |
-| Windows app ID / AppUserModelID | com.swamisamarth.remedycrm |
-| NSIS GUID | 38a6638f-04d2-5d6c-acf9-32cab91581b7 |
-| User data | `%APPDATA%\RemedyCRM` |
-| Windows executable | Remedy CRM.exe |
-| Installer | Remedy-CRM-Setup-1.6.0.exe |
-
-Setup uses a dedicated default folder; the installation-directory selection step is disabled. No old-product profile, registry install path or data folder is automatically copied/opened. This intentionally starts a separate Remedy CRM profile. Existing backup formats and record IDs remain compatible: transfer records using per-section JSON backups. Do not delete old data before verifying the transfer. Uninstall preserves Remedy CRM user data.
+Update based on the published Remedy CRM 1.6.0. Advance KP Master files, calculation logic and licensing systems are unchanged.
 
 ## Features
 
-209 remedies, customer CRM and follow-ups, appointment/visit WhatsApp sharing, Matrugaya booking, collections/expenses, daily/monthly/yearly reports, quotations/invoices, Excel exports, and A5/A4 document previews. Simplified CRM puts required contact fields, follow-up, Save and WhatsApp first; optional contact details, schedules, private notes and archive controls are clearly expandable.
+- Docked Windows workspace, internal scrolling, responsive display sizing, command toolbar and native keyboard shortcuts.
+- 209 astrology remedies retained; a separate empty Ayurvedic Remedies library for user records, with search, add/edit/delete, subject filters, WhatsApp app sharing, A4 print and its own JSON backup/import.
+- Matrugaya saved-booking search by customer name, mobile or booking ID. Filtered row actions retain the original record identity; totals and Excel export include all records.
+- Settings → Matrugaya trip schedule: Journey & Vidhi details, whole-booking package amount, default trip and total bus seats (1–200). Existing bookings keep trip snapshots.
+- Numbered seat picker, one seat per traveller when assigning. No duplicate seats for the same trip ID and departure date. Capacity reductions cannot invalidate existing assignments. Seats can remain unassigned for earlier bookings or later allocation. Separate buses on the same date require separate trip schedules.
+- Dated booking payment history and single linked Accounts receipts. Legacy advance remains an opening amount with no invented payment date. Voids retain history and update balance. A write-ahead recovery journal rolls back an interrupted two-store payment before data loads.
+- A5 landscape bus-style journey ticket with seat numbers, customer, departure, persons, total, received and prominent balance payable. Full booking receipt and remedies use A4 portrait. CRM and Accounts reports use A4 landscape. Invoice/quotation previews use A4 portrait with adjustable top space. Other A5 settings removed.
+- Manual Accounts entry no longer exposes optional CRM customer / booking / invoice selectors. Automatic internal links for invoice and booking payments remain.
+- Existing offline CRM, follow-ups, private consultation notes, appointment/visit sharing, daily/monthly/yearly Accounts reports, bar diagrams, Excel exports, quotations and invoices retained.
 
-Customer reports follow the current search/stage/follow-up filters and exclude private notes and birth data. Customer-stage/follow-up bar diagrams appear in the CRM summary. Accounts diagrams compare actual collections and expenses for the selected period. Report preview offers A5/A4 landscape, optional bar diagrams and Print / Save PDF. Charts read validated records without changing them. Booking advances are not automatically ledger receipts; invoice payments share the Accounts ledger.
+- Payment & QR settings: UPI-generated amount-specific QR or uploaded PNG/JPG, receipt print switch, pending collections list, customer/booking/invoice reminder buttons, and downloadable QR payment-card PNG. WhatsApp app links prepare text and UPI links; users attach the PNG and send themselves. Reminders never post money.
 
-## Rebuild
+## Product identity and data
 
-Node.js 22.12+, pinned Electron 44.9.0 / electron-builder 26.15.3:
+| Identity | Value |
+| --- | --- |
+| Product / shortcut / uninstall | Remedy CRM |
+| App ID / AppUserModelID | com.swamisamarth.remedycrm |
+| NSIS GUID | 38a6638f-04d2-5d6c-acf9-32cab91581b7 |
+| User data | `%APPDATA%\RemedyCRM` |
+| Installer | Remedy-CRM-Setup-1.7.0.exe |
+
+Installation identity and data keys are unchanged from 1.6.0. Setup uses the dedicated Remedy CRM folder; directory selection is disabled. No other product profile is opened or copied. Uninstall preserves Remedy CRM data.
+
+Export per-section backups before updating. Keep Bookings and Accounts backups together for booking payments; keep Documents and Accounts together for invoice payments. Payment settings, Ayurvedic remedies and trip schedules each have their own export/import. Browser and installed app storage are separate. Preview storage is isolated from production keys. Old booking/settings backups remain compatible. Avoid parallel edits from multiple browser tabs.
+
+## Build and verification
 
 ```sh
 npm ci --ignore-scripts --prefix desktop
 python3 previews/source/build-preview.py
 python3 previews/source/package-html.py
-XDG_CACHE_HOME=/tmp/remedy-cache ELECTRON_CACHE=/tmp/remedy-electron-cache ELECTRON_BUILDER_CACHE=/tmp/remedy-electron-builder-cache npm run dist:win --prefix desktop
+XDG_CACHE_HOME=$PWD/.task-cache/build ELECTRON_CACHE=$PWD/.task-cache/electron ELECTRON_BUILDER_CACHE=$PWD/.task-cache/builder npm run dist:win --prefix desktop
 ```
 
-The base library is `Remedy.html`; shared modules are in `previews/source`. The HTML output is `downloads/Remedy-CRM-HTML/index.html`. `stage.cjs` adds desktop CSP. `build-win.cjs` uses electron-builder's native NSIS uninstaller reader on Linux and BCJ2 solid compression; differential update packaging is disabled to keep the full installer below GitHub's file limit. Do not edit generated app/release files.
+Node.js 22.12+, Electron 44.9.0 and electron-builder 26.15.3 are pinned. Shared source is in `previews/source`; `stage.cjs` adds the desktop shell and CSP. The preload exposes only allowlisted native menu commands. Node integration is disabled; context isolation and sandboxing are enabled. External navigation permits validated WhatsApp app send links only; no automatic sending.
 
-The renderer disables Node integration, enables context isolation and sandboxing, blocks other navigation and permits only validated WhatsApp app send links externally. It opens the installed WhatsApp app; no web fallback or automatic sending.
+See `desktop/tests/README.md` for browser workflow checks. PDF dimensions are independently checked with pdfinfo, and extracted text checks the final printed fields. Generated app and installer archives must match the final staged source.
 
-## Verification and limits
-
-Run `check-product-isolation.cjs`, `check-simple-reports.cjs` and the browser workflow checks under `desktop/tests`. Serve the repository on port 8090 or override `KP_TEST_URL`. The checks cover product boundaries, backup compatibility, CRM/accounts/invoices, chart values and A5/A4 output. The release's ASAR and installer archives are checked before publishing. Independent `pdfinfo` checks confirm the paper dimensions.
-
-Cross-built on Linux. Native Windows install/uninstall, coexistence with the user's actual Advance KP Master installation and physical printing have not been exercised here. The installer is unsigned and may show an unknown publisher warning.
-
-A5 remedy/booking letterhead spacing uses a named `remedyA5` page and compact heading CSS. Settings stores `a5TopMargin` (4–25 mm, default 5) in the business profile; earlier settings backups default to 5. `check-a5-heading.cjs` verifies persistence, enabled/hidden heading details and full body text; independent PDF checks cover dimensions, position shifts and long-content pagination. Other document page rules remain separate.
+Cross-built on Linux. Native Windows installation, uninstall and physical printing cannot be verified here. The installer is unsigned. No new Android APK is produced because the original Android signing key is unavailable in this environment.
