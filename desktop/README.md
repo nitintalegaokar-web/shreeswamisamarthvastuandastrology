@@ -1,4 +1,4 @@
-# Remedy CRM — Windows 1.7.0
+# Remedy CRM — Windows 1.7.1
 
 Update based on the published Remedy CRM 1.6.0. Advance KP Master files, calculation logic and licensing systems are unchanged.
 
@@ -24,7 +24,7 @@ Update based on the published Remedy CRM 1.6.0. Advance KP Master files, calcula
 | App ID / AppUserModelID | com.swamisamarth.remedycrm |
 | NSIS GUID | 38a6638f-04d2-5d6c-acf9-32cab91581b7 |
 | User data | `%APPDATA%\RemedyCRM` |
-| Installer | Remedy-CRM-Setup-1.7.0.exe |
+| Installer | Remedy-CRM-Setup-1.7.1.exe |
 
 Installation identity and data keys are unchanged from 1.6.0. Setup uses the dedicated Remedy CRM folder; directory selection is disabled. No other product profile is opened or copied. Uninstall preserves Remedy CRM data.
 

@@ -1,0 +1,14 @@
+REMEDY CRM 1.7.1
+
+Removed the CRM-link panel from the Matrugaya booking form:
+- Link CRM customer / No CRM link selector is no longer displayed.
+- The explanatory text and Add current booking customer to CRM button are removed.
+
+Existing CRM records and saved booking customer references are retained.
+Creating a linked booking from a CRM customer remains available in Customer CRM.
+No calculation, payment, seat, printing, data-key or licensing changes.
+
+Back up records before updating. Windows and HTML storage are separate.
+Windows installer is unsigned and cross-built on Linux; native setup and physical
+printing were not tested here. Browser checks cover panel removal, saved-link
+preservation, new-booking reset and existing CRM/Accounts workflows.

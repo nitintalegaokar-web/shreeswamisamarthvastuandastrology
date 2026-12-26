@@ -17,7 +17,7 @@ for icon_name in ['software-logo.svg','software-logo.png','software-icon.ico']:
  (target/icon_name).write_bytes((root/'previews/source/branding'/icon_name).read_bytes())
 (target/'THIRD-PARTY-NOTICES.txt').write_bytes((root/'previews/source/vendor/THIRD-PARTY-NOTICES.txt').read_bytes())
 (target/'READ-ME.txt').write_text('''REMEDY CRM — REMEDIES, CUSTOMERS & BOOKINGS
-HTML version 1.7.0
+HTML version 1.7.1
 
 GET STARTED
 This is Remedy CRM, a separate application from Advance KP Master.

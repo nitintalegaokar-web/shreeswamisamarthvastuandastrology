@@ -1,5 +1,5 @@
 REMEDY CRM — REMEDIES, CUSTOMERS & BOOKINGS
-HTML version 1.7.0
+HTML version 1.7.1
 
 GET STARTED
 This is Remedy CRM, a separate application from Advance KP Master.

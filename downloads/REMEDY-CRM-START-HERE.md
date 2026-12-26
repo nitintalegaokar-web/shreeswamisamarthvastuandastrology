@@ -1,6 +1,6 @@
-# Remedy CRM 1.7.0
+# Remedy CRM 1.7.1
 
-Back up your existing records, then run **Remedy-CRM-Setup-1.7.0.exe** on 64-bit Windows. It updates the existing Remedy CRM application identity and retains `%APPDATA%\RemedyCRM`. Advance KP Master remains separate. For the HTML version, extract **Remedy-CRM-HTML.zip** and open `index.html` in Chrome/Edge; its storage is separate from the installed app.
+Back up your existing records, then run **Remedy-CRM-Setup-1.7.1.exe** on 64-bit Windows. It updates the existing Remedy CRM application identity and retains `%APPDATA%\RemedyCRM`. Advance KP Master remains separate. For the HTML version, extract **Remedy-CRM-HTML.zip** and open `index.html` in Chrome/Edge; its storage is separate from the installed app.
 
 ## Matrugaya trips and tickets
 
