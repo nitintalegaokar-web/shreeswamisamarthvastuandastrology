@@ -5,6 +5,7 @@ target=root/'downloads'/'Remedy-CRM-HTML'
 target.mkdir(parents=True,exist_ok=True)
 s=(root/'previews'/'consultancy-preview.html').read_text()
 s=s.replace('astroRemedies_a5_design_preview_v1','astroRemedies_v10_bw_dualprint').replace('swami_matrugaya_design_preview_v1','swami_matrugaya_bookings_v1').replace('swami_consultancy_profile_preview_v1','swami_consultancy_profile_v1').replace('swami_crm_design_preview_v1','swami_crm_v1').replace('swami_finance_design_preview_v1','swami_finance_v1').replace('swami_documents_design_preview_v1','swami_documents_v1')
+s=s.replace('swami_consultation_fee_settings_design_preview_v1','swami_consultation_fee_settings_v1')
 s=s.replace('swami_payment_qr_design_preview_v1','swami_payment_qr_v1')
 s=s.replace('swami_ayurvedic_remedies_design_preview_v1','swami_ayurvedic_remedies_v1')
 s=s.replace('swami_matrugaya_trip_schedules_design_preview_v1','swami_matrugaya_trip_schedules_v1').replace('swami_booking_payment_journal_design_preview_v1','swami_booking_payment_journal_v1')
@@ -13,11 +14,11 @@ s=s.replace('It will replace bookings in this preview.','It will replace the cur
 s,count=re.subn(r"^bkSet\(\{bookingId:'SWAMI-SAMPLE-001'.*?\}\);$",'bkNew();',s,flags=re.M)
 assert count==1,'Expected sample startup not found'
 (target/'index.html').write_text(s)
-for icon_name in ['software-logo.svg','software-logo.png','software-icon.ico']:
+for icon_name in ['software-logo.svg','software-logo.png','software-icon.ico','app-icon.png']:
  (target/icon_name).write_bytes((root/'previews/source/branding'/icon_name).read_bytes())
 (target/'THIRD-PARTY-NOTICES.txt').write_bytes((root/'previews/source/vendor/THIRD-PARTY-NOTICES.txt').read_bytes())
 (target/'READ-ME.txt').write_text('''REMEDY CRM — REMEDIES, CUSTOMERS & BOOKINGS
-HTML version 1.7.2
+HTML version 1.8.0
 
 GET STARTED
 This is Remedy CRM, a separate application from Advance KP Master.
@@ -37,6 +38,13 @@ INCLUDED
   from Ayurved Todage.docx, added once without replacing existing records.
   Edits/deletions are preserved; Add supplied document remedies restores missing
   supplied entries if requested. Imported text is unverified reference material.
+- Compact CRM: grouped extra details and booking type, one WhatsApp selector,
+  and collapsible history/linked records. Existing fields and records retained.
+- Consultation fees: Settings service defaults; create a fee invoice from a
+  saved customer, then record actual receipts once in Accounts. Paid/pending
+  totals follow the linked invoices. Fee defaults have separate backup/import.
+- Invoice paid-now entry is beside totals. Save invoice & record payment
+  issues the draft and records one receipt; Issue invoice / pay later does not.
 - Payment summary at the top of invoices and quotations, with paid/balance
   amounts in the document list and unpaid filter. Converted quotations show
   payments from their linked invoice; recording still happens once in Accounts.
@@ -138,9 +146,10 @@ No server or installation is needed for this HTML version. It works offline,
 except WhatsApp sharing. Marathi rendering requires a suitable installed
 font (standard Windows Marathi fonts are supported).
 
-This ZIP does not update the previous Windows installer. It includes a square Remedy CRM icon prepared from your supplied artwork,
-embedded as the browser icon and sidebar logo. PNG, SVG and Windows ICO
-versions are included for future packaging.
+This ZIP is the standalone HTML version; update Windows using its installer.
+A clear Swami portrait icon is embedded as the browser icon and sidebar logo.
+The original full artwork is retained separately. PNG, SVG and a multi-size
+Windows ICO are included.
 ''')
 zip_path=root/'downloads'/'Remedy-CRM-HTML.zip'
 with zipfile.ZipFile(zip_path,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:

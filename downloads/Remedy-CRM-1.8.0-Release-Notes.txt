@@ -1,0 +1,45 @@
+REMEDY CRM 1.8.0
+
+COMPACT CRM
+- One More details group contains extra contact, birth details, private notes
+  and archive/restore. Existing fields, saved values and history remain.
+- One Appointment / visit booking group uses a booking-type selector.
+- One WhatsApp message selector handles follow-up, appointment, visit and
+  pending-payment messages. Private notes and birth details remain excluded.
+- History and linked records are grouped in one collapsible section.
+
+CONSULTATION FEES
+- Settings > Consultation fee defaults: editable defaults by CRM service,
+  with separate fee-settings JSON export/import. No fee is assumed initially.
+- Save/open a customer, enter consultation date/fee/details and create a
+  consultation fee invoice. Existing matching fees can be reopened instead
+  of accidentally issuing a duplicate charge.
+- Fees, Paid amount and Pending totals read invoices and their Accounts
+  receipts. A charge is not treated as collected money.
+- Consultation receipts are stored once in Accounts under Consultation.
+- Consultation invoices appear in the fee panel; other documents remain in
+  linked records. Existing ordinary invoices are retained, not reclassified.
+
+INVOICE PAID AMOUNT
+- Paid now / Amount received entry is directly beneath the invoice totals.
+- Save invoice & record payment issues a new invoice and saves one receipt.
+  Issue invoice / pay later issues it without inventing a payment.
+- If receipt storage fails, the invoice remains issued and unpaid; a retry
+  records payment against that same invoice without creating another one.
+- Existing issued invoices use the same payment form for partial/full receipts.
+  Overpayment and fully paid guards remain. Repeated editor paid/balance rows
+  are removed; the top summary and printed totals remain.
+
+CLEAR ICON
+- Simplified Swami portrait in a blue/gold frame, without tiny poster lettering.
+- Windows ICO contains 16, 24, 32, 48, 64, 128 and 256 px PNG layers.
+- Larger in-app icon and updated browser icon; original full artwork retained.
+
+BACKUP AND LIMITS
+Back up CRM, Documents and Accounts together for consultation invoices/payments.
+Fee defaults have their own backup. Existing data keys, Remedy CRM identity,
+installation GUID and data directory are unchanged. No KP MASTER calculation
+or licensing changes. All 194 Ayurvedic topics and previous features remain.
+Windows and HTML storage are separate. Installer is unsigned and cross-built
+on Linux; native Windows setup and physical printing require target testing.
+If Windows retains an old cached pinned icon, re-pin the updated shortcut.

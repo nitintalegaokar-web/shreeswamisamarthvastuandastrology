@@ -1,6 +1,6 @@
-# Remedy CRM 1.7.2
+# Remedy CRM 1.8.0
 
-Back up your existing records, then run **Remedy-CRM-Setup-1.7.2.exe** on 64-bit Windows. It updates the existing Remedy CRM application identity and retains `%APPDATA%\RemedyCRM`. Advance KP Master remains separate. For the HTML version, extract **Remedy-CRM-HTML.zip** and open `index.html` in Chrome/Edge; its storage is separate from the installed app.
+Back up your existing records, then run **Remedy-CRM-Setup-1.8.0.exe** on 64-bit Windows. It updates the existing Remedy CRM application identity and retains `%APPDATA%\RemedyCRM`. Advance KP Master remains separate. For the HTML version, extract **Remedy-CRM-HTML.zip** and open `index.html` in Chrome/Edge; its storage is separate from the installed app.
 
 ## Matrugaya trips and tickets
 
@@ -26,3 +26,13 @@ This is a separate library. Choose **Add Ayurvedic remedy**, enter your name/sub
 Export each section regularly. Keep matching **Bookings + Accounts** backups for booking payments, and **Documents + Accounts** for invoice payments. Ayurvedic remedies, trip schedules and payment settings each have separate backup/import controls. Existing backup formats and record IDs remain compatible. Windows, browser and Android storage do not automatically sync.
 
 Browser workflows, paper dimensions, generated/printed QR decoding, archive integrity and packaged-source comparisons were checked. The Windows installer is cross-built and unsigned; native installation/uninstall and physical printing need target-computer verification. This release includes Windows and HTML. The existing 1.6.0 APK remains a separate older release; no new APK is supplied without its original signing key.
+
+## Compact CRM and consultation fees
+
+CRM has one More details group, one Appointment / visit booking group and one WhatsApp message selector. History, linked bookings and other documents remain available in History & linked records. Existing data is retained.
+
+Settings → Consultation fee defaults sets an optional default for each service. Save/open a customer, enter consultation date and fee, then Create fee invoice. Record actual money received on the invoice. Consultation fee totals come from those invoices and their Accounts receipts; charges are not counted as money collected. Keep CRM, Documents and Accounts backups together. Fee defaults have their own export/import buttons.
+
+Invoice paid amount entry is directly beneath totals. For a new invoice, complete the invoice fields and use Save invoice & record payment. To issue without a receipt, use Issue invoice · pay later. Failed payment storage leaves an issued unpaid invoice; retry its payment without creating a second invoice.
+
+The new clear icon is included in Windows setup and HTML. If Windows retains a cached old pinned icon, unpin it and pin the updated Remedy CRM shortcut again.

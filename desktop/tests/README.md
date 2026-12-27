@@ -23,6 +23,8 @@ node desktop/tests/check-ayurveda-seats.cjs
 node desktop/tests/check-payment-qr.cjs
 node desktop/tests/check-billing-paid-view.cjs
 node desktop/tests/check-supplied-ayurveda.cjs
+node desktop/tests/check-consultation-compact.cjs
+node desktop/tests/check-inline-invoice-payment.cjs
 ```
 
 The document restore check consumes the backup created by the billing workflow. The A5-heading test is retained as a compatibility entry point for the A4 printing test. Quote-number fixtures use calendar year 2026. Tests create synthetic records in fresh browser contexts and mock WhatsApp opening; they do not send customer messages. Browser tests do not verify native Windows install/uninstall or a physical printer.

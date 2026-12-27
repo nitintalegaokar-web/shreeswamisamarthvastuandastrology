@@ -1,4 +1,4 @@
-# Remedy CRM — Windows 1.7.2
+# Remedy CRM — Windows 1.8.0
 
 Update based on the published Remedy CRM 1.6.0. Advance KP Master files, calculation logic and licensing systems are unchanged.
 
@@ -16,6 +16,11 @@ Update based on the published Remedy CRM 1.6.0. Advance KP Master files, calcula
 
 - Payment & QR settings: UPI-generated amount-specific QR or uploaded PNG/JPG, receipt print switch, pending collections list, customer/booking/invoice reminder buttons, and downloadable QR payment-card PNG. WhatsApp app links prepare text and UPI links; users attach the PNG and send themselves. Reminders never post money.
 
+- Compact CRM combines extra contact/birth/private/archive fields and appointment/visit editors, with one WhatsApp message selector. History and linked records are grouped separately.
+- Consultation fees: per-service defaults in Settings; create one purpose-marked invoice from a saved customer, with paid/pending totals drawn from Accounts. Consultation receipts use the Consultation category.
+- Paid-now input is beside invoice totals. Save invoice & record payment issues the draft and posts one receipt. If receipt storage fails, the issued invoice remains unpaid and can be retried without creating another invoice.
+- Clear portrait-based Swami icon with 16–256 px Windows ICO layers, larger in-app logo, and original full artwork retained as a separate branding asset.
+
 ## Product identity and data
 
 | Identity | Value |
@@ -24,7 +29,7 @@ Update based on the published Remedy CRM 1.6.0. Advance KP Master files, calcula
 | App ID / AppUserModelID | com.swamisamarth.remedycrm |
 | NSIS GUID | 38a6638f-04d2-5d6c-acf9-32cab91581b7 |
 | User data | `%APPDATA%\RemedyCRM` |
-| Installer | Remedy-CRM-Setup-1.7.2.exe |
+| Installer | Remedy-CRM-Setup-1.8.0.exe |
 
 Installation identity and data keys are unchanged from 1.6.0. Setup uses the dedicated Remedy CRM folder; directory selection is disabled. No other product profile is opened or copied. Uninstall preserves Remedy CRM data.
 
