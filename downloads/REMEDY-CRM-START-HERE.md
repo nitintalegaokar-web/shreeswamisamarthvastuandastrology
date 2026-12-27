@@ -35,4 +35,4 @@ Settings → Consultation fee defaults sets an optional default for each service
 
 Invoice paid amount entry is directly beneath totals. For a new invoice, complete the invoice fields and use Save invoice & record payment. To issue without a receipt, use Issue invoice · pay later. Failed payment storage leaves an issued unpaid invoice; retry its payment without creating a second invoice.
 
-The new clear icon is included in Windows setup and HTML. If Windows retains a cached old pinned icon, unpin it and pin the updated Remedy CRM shortcut again.
+The original supplied icon is retained in Windows setup and HTML. If Windows retains a cached old pinned icon, unpin it and pin the updated Remedy CRM shortcut again.

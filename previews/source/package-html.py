@@ -14,7 +14,7 @@ s=s.replace('It will replace bookings in this preview.','It will replace the cur
 s,count=re.subn(r"^bkSet\(\{bookingId:'SWAMI-SAMPLE-001'.*?\}\);$",'bkNew();',s,flags=re.M)
 assert count==1,'Expected sample startup not found'
 (target/'index.html').write_text(s)
-for icon_name in ['software-logo.svg','software-logo.png','software-icon.ico','app-icon.png']:
+for icon_name in ['software-logo.svg','software-logo.png','software-icon.ico']:
  (target/icon_name).write_bytes((root/'previews/source/branding'/icon_name).read_bytes())
 (target/'THIRD-PARTY-NOTICES.txt').write_bytes((root/'previews/source/vendor/THIRD-PARTY-NOTICES.txt').read_bytes())
 (target/'READ-ME.txt').write_text('''REMEDY CRM — REMEDIES, CUSTOMERS & BOOKINGS
@@ -147,7 +147,7 @@ except WhatsApp sharing. Marathi rendering requires a suitable installed
 font (standard Windows Marathi fonts are supported).
 
 This ZIP is the standalone HTML version; update Windows using its installer.
-A clear Swami portrait icon is embedded as the browser icon and sidebar logo.
+Your original supplied Swami artwork and Windows icon are retained.
 The original full artwork is retained separately. PNG, SVG and a multi-size
 Windows ICO are included.
 ''')

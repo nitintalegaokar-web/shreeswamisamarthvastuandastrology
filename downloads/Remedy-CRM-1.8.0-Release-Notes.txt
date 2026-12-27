@@ -30,10 +30,9 @@ INVOICE PAID AMOUNT
   Overpayment and fully paid guards remain. Repeated editor paid/balance rows
   are removed; the top summary and printed totals remain.
 
-CLEAR ICON
-- Simplified Swami portrait in a blue/gold frame, without tiny poster lettering.
-- Windows ICO contains 16, 24, 32, 48, 64, 128 and 256 px PNG layers.
-- Larger in-app icon and updated browser icon; original full artwork retained.
+ORIGINAL ICON RETAINED
+- Original supplied Swami artwork and Windows ICO are preserved unchanged.
+- The in-app icon is displayed larger for visibility.
 
 BACKUP AND LIMITS
 Back up CRM, Documents and Accounts together for consultation invoices/payments.

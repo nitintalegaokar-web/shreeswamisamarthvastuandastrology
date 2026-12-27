@@ -19,7 +19,7 @@ Update based on the published Remedy CRM 1.6.0. Advance KP Master files, calcula
 - Compact CRM combines extra contact/birth/private/archive fields and appointment/visit editors, with one WhatsApp message selector. History and linked records are grouped separately.
 - Consultation fees: per-service defaults in Settings; create one purpose-marked invoice from a saved customer, with paid/pending totals drawn from Accounts. Consultation receipts use the Consultation category.
 - Paid-now input is beside invoice totals. Save invoice & record payment issues the draft and posts one receipt. If receipt storage fails, the issued invoice remains unpaid and can be retried without creating another invoice.
-- Clear portrait-based Swami icon with 16–256 px Windows ICO layers, larger in-app logo, and original full artwork retained as a separate branding asset.
+- Original supplied Swami icon and artwork retained, with a larger in-app display.
 
 ## Product identity and data
 
