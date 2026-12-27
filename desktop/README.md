@@ -1,11 +1,11 @@
-# Remedy CRM — Windows 1.7.1
+# Remedy CRM — Windows 1.7.2
 
 Update based on the published Remedy CRM 1.6.0. Advance KP Master files, calculation logic and licensing systems are unchanged.
 
 ## Features
 
 - Docked Windows workspace, internal scrolling, responsive display sizing, command toolbar and native keyboard shortcuts.
-- 209 astrology remedies retained; a separate empty Ayurvedic Remedies library for user records, with search, add/edit/delete, subject filters, WhatsApp app sharing, A4 print and its own JSON backup/import.
+- 209 astrology remedies retained; a separate Ayurvedic Remedies library with 194 supplied topic entries in 21 categories, with search, add/edit/delete, subject filters, WhatsApp app sharing, A4 print and its own JSON backup/import.
 - Matrugaya saved-booking search by customer name, mobile or booking ID. Filtered row actions retain the original record identity; totals and Excel export include all records.
 - Settings → Matrugaya trip schedule: Journey & Vidhi details, whole-booking package amount, default trip and total bus seats (1–200). Existing bookings keep trip snapshots.
 - Numbered seat picker, one seat per traveller when assigning. No duplicate seats for the same trip ID and departure date. Capacity reductions cannot invalidate existing assignments. Seats can remain unassigned for earlier bookings or later allocation. Separate buses on the same date require separate trip schedules.
@@ -24,7 +24,7 @@ Update based on the published Remedy CRM 1.6.0. Advance KP Master files, calcula
 | App ID / AppUserModelID | com.swamisamarth.remedycrm |
 | NSIS GUID | 38a6638f-04d2-5d6c-acf9-32cab91581b7 |
 | User data | `%APPDATA%\RemedyCRM` |
-| Installer | Remedy-CRM-Setup-1.7.1.exe |
+| Installer | Remedy-CRM-Setup-1.7.2.exe |
 
 Installation identity and data keys are unchanged from 1.6.0. Setup uses the dedicated Remedy CRM folder; directory selection is disabled. No other product profile is opened or copied. Uninstall preserves Remedy CRM data.
 

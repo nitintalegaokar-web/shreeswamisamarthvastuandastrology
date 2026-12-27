@@ -1,0 +1,31 @@
+REMEDY CRM 1.7.2
+
+PAID AMOUNT DISPLAY
+- Total, Paid amount and Balance are visible at the top of quotations/invoices.
+- Documents and Unpaid invoices list cards show paid and remaining amounts.
+- Converted quotations display actual payments from their linked invoice.
+- Unconverted quotations show zero paid and unpaid quoted amount, with a
+  Convert to invoice action. Invoice payments are recorded once in Accounts.
+- Record payment jumps directly to invoice payment entry. Payment corrections,
+  voids and fully paid status use the existing ledger and calculations.
+- Quotation A4 preview/print includes paid/balance information and source invoice.
+
+AYURVEDIC DOCUMENT
+- Added all supplied reference text from Ayurved Todage.docx: 194 topic entries
+  in 21 subject categories, with Marathi search, topic filters, editing and A4 print.
+- All 50 document paragraphs were extracted; no extra header/footer text or images.
+  Coverage comparison retained all non-whitespace text, excluding section markers
+  and storing the devotional preface as source metadata. Wording is unchanged.
+- Source text is unverified reference material, not a clinical recommendation.
+  The app and imported print/share output include a medical-review notice.
+- Supplied records are added once, retaining existing custom records. Edits and
+  deletions are preserved after reopening. Add supplied document remedies can
+  add missing bundled topics without replacing existing/edited entries.
+- Ayurveda backup schema keeps import history and source attribution. Earlier
+  backups remain accepted. Unreadable existing data is kept, not overwritten.
+- Separate dataset: Remedy-CRM-Ayurvedic-Remedies.json.
+
+Other Remedy CRM features, keys, calculations and licensing are retained.
+Back up all sections before updating. Windows/browser storage is separate.
+The Windows installer is unsigned and cross-built on Linux. Native Windows
+setup/uninstall and physical printing were not tested here.

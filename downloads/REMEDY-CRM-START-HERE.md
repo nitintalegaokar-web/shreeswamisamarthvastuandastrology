@@ -1,6 +1,6 @@
-# Remedy CRM 1.7.1
+# Remedy CRM 1.7.2
 
-Back up your existing records, then run **Remedy-CRM-Setup-1.7.1.exe** on 64-bit Windows. It updates the existing Remedy CRM application identity and retains `%APPDATA%\RemedyCRM`. Advance KP Master remains separate. For the HTML version, extract **Remedy-CRM-HTML.zip** and open `index.html` in Chrome/Edge; its storage is separate from the installed app.
+Back up your existing records, then run **Remedy-CRM-Setup-1.7.2.exe** on 64-bit Windows. It updates the existing Remedy CRM application identity and retains `%APPDATA%\RemedyCRM`. Advance KP Master remains separate. For the HTML version, extract **Remedy-CRM-HTML.zip** and open `index.html` in Chrome/Edge; its storage is separate from the installed app.
 
 ## Matrugaya trips and tickets
 
@@ -19,7 +19,7 @@ Open **Accounts → Pending collections · QR / WhatsApp**, or use a booking/inv
 
 ## Ayurvedic Remedies
 
-This is a separate library. Choose **Add Ayurvedic remedy**, enter your name/subject/details/tags and save. Search, edit, print A4, share through the installed WhatsApp app, and export/import its own JSON backup. It starts empty; the 209 original astrology remedies remain in Remedy Library.
+This is a separate library. Choose **Add Ayurvedic remedy**, enter your name/subject/details/tags and save. Search, edit, print A4, share through the installed WhatsApp app, and export/import its own JSON backup. It includes 194 topic entries from Ayurved Todage.docx in 21 categories. These are added once without replacing your records; later edits and deletions are preserved. Use Add supplied document remedies to restore missing supplied topics. The 209 original astrology remedies remain in Remedy Library.
 
 ## Backups and verification
 

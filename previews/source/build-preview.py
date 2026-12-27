@@ -24,11 +24,13 @@ s=s.replace('</head>','<style>'+(root/'previews/source/window-fit.css').read_tex
 s=s.replace('</head>','<script>'+(root/'previews/source/booking-recovery.js').read_text()+'</script></head>',1)
 s=s.replace('</head>','<style>'+(root/'previews/source/booking-enhancements.css').read_text()+'</style></head>',1)
 s=s.replace('</head>','<style>'+(root/'previews/source/ayurveda.css').read_text()+'</style></head>',1)
-s=s.replace('</body>',(root/'previews/source/ayurveda.html').read_text()+'<script>'+(root/'previews/source/ayurveda.js').read_text()+'</script></body>',1)
+ay_seed=(root/'previews/source/ayurveda-supplied.json').read_text().replace('</','<\\/')
+s=s.replace('</body>','<script type="application/json" id="aySuppliedData">'+ay_seed+'</script>'+(root/'previews/source/ayurveda.html').read_text()+'<script>'+(root/'previews/source/ayurveda.js').read_text()+'</script></body>',1)
+s=s.replace('</head>','<style>'+(root/'previews/source/billing-payment-view.css').read_text()+'</style></head>',1)
 qr_library=(root/'previews/source/vendor/qrcode.min.js').read_text().replace('</script','<\\/script')
 s=s.replace('</head>','<style>'+(root/'previews/source/payment-qr.css').read_text()+'</style></head>',1)
 s=s.replace('</body>','<script>'+qr_library+'</script>'+(root/'previews/source/payment-qr.html').read_text()+'</body>',1)
-for module in ['trip-settings','booking-payments','booking-ticket','booking-seats','payment-qr']:
+for module in ['trip-settings','booking-payments','booking-ticket','booking-seats','payment-qr','billing-payment-view']:
  s=s.replace('</body>','<script>'+(root/('previews/source/'+module+'.js')).read_text()+'</script></body>',1)
 logo_data='data:image/png;base64,'  +base64.b64encode((root/'previews/source/branding/software-logo.png').read_bytes()).decode('ascii')
 s=s.replace('</head>','<link rel="icon" type="image/png" sizes="512x512" href="'+logo_data+'"><link rel="apple-touch-icon" href="'+logo_data+'"><style>.brand-symbol{border:0!important;flex-shrink:0;width:64px!important;height:64px!important}.brand-symbol img{display:block;width:64px;height:64px;border-radius:9px;object-fit:contain}</style></head>',1)
