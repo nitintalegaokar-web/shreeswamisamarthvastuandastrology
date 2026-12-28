@@ -18,7 +18,7 @@ for icon_name in ['software-logo.svg','software-logo.png','software-icon.ico']:
  (target/icon_name).write_bytes((root/'previews/source/branding'/icon_name).read_bytes())
 (target/'THIRD-PARTY-NOTICES.txt').write_bytes((root/'previews/source/vendor/THIRD-PARTY-NOTICES.txt').read_bytes())
 (target/'READ-ME.txt').write_text('''REMEDY CRM — REMEDIES, CUSTOMERS & BOOKINGS
-HTML version 1.8.0
+HTML version 1.9.0
 
 GET STARTED
 This is Remedy CRM, a separate application from Advance KP Master.
@@ -56,9 +56,16 @@ INCLUDED
 - All 209 remedies in 49 subjects, with search and editing.
 - Saved bookings Export Excel button creates a real .xlsx workbook with
   payment totals, repeated headings and A4 landscape print settings.
+- Package total is calculated as per-person rate × persons. Existing saved
+  totals remain until their rate/person count is edited. Review older trip rates
+  before selecting them for new bookings.
+- Saved bookings include Edit, Payments, WhatsApp, A5 ticket, A4 receipt and Delete.
+  Payment history offers Edit/Delete (including earlier advance corrections).
+  Booking deletion removes its payment history and linked Accounts entries
+  after confirmation, releases seats and updates balances/reports. Back up first.
 - Matrugaya A5 landscape journey tickets with total, paid and balance payable.
 - Customer-name search in bookings and dated payment history linked to Accounts.
-- Settings > Matrugaya trip schedule: Journey & Vidhi, package, default trip,
+- Settings > Matrugaya trip schedule: Journey & Vidhi, per-person rate, default trip,
   and Total bus seats. Select numbered seats in the booking form.
   One seat per traveller when assigning; duplicate seats on the same trip/date
   are blocked. Earlier bookings can remain unassigned until seats are chosen.

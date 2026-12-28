@@ -1,0 +1,42 @@
+REMEDY CRM 1.9.0
+
+MATRUGAYA PRICING
+- Settings now says Package rate per person (INR).
+- Booking total = rate per person × number of persons, using integer paise.
+- Rate/persons changes recalculate the total; paid/balance follow that total.
+- Existing saved booking totals are retained until their rate or persons are
+  edited. The displayed derived rate may be rounded to two decimals.
+- Older trip setting amounts are used as per-person rates for new selections;
+  review those defaults before creating new bookings. Saved snapshots are kept.
+- A4 receipts, A5 tickets and saved-booking WhatsApp messages show pricing
+  breakdown where a per-person rate has been saved.
+
+VISIBLE ACTIONS
+- Saved rows have Edit booking, Payments, WhatsApp, A5 ticket, A4 receipt, Delete.
+- Small-screen cards keep booking and payment action buttons within the screen.
+- WhatsApp sharing uses the saved customer, date, persons, seats, total,
+  payments and remaining balance. It opens the installed WhatsApp app only.
+- Payment screen includes Edit booking, WhatsApp and Delete booking & history.
+
+PAYMENT CORRECTIONS AND DELETION
+- Edit a receipt's amount, date, method, reference and note. The same Accounts
+  entry is corrected; a duplicate collection is not created.
+- Delete individual payment history receipts and their linked Accounts entries.
+  Voided receipts can also be deleted. Voiding remains available separately.
+- Earlier opening advance can be edited/deleted without inventing payment dates
+  or additional Accounts receipts. Dated receipts remain separate.
+- Deleting a booking removes its payment history and all Accounts transactions
+  linked by booking ID after a confirmation showing the affected counts.
+- If an old linked transaction also references an invoice, the confirmation
+  mentions it and the invoice balance updates when that payment is removed.
+- Customer profiles, unrelated bookings/payments, invoices and schedules remain.
+- Seats are released and Accounts reports/balances refresh.
+- Bookings and Accounts are saved together with a recovery journal. Failed
+  writes roll both back; mismatched links cannot delete a different booking's
+  receipt. Export section backups before making permanent deletions.
+
+The original supplied icon is unchanged. Existing remedy/CRM features,
+consultation fees, invoice payment entry and all 194 Ayurvedic topics remain.
+Back up matching Bookings and Accounts files. Windows and HTML store data
+separately. Installer is unsigned and cross-built on Linux; native Windows
+installation and physical printing were not tested here.
